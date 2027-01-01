@@ -1,0 +1,374 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CampusFlow - Smart Student Management Portal">
+    <title>CampusFlow | Student Portal</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <div class="brand-icon">C</div>
+                <div>
+                    <h2>CampusFlow</h2>
+                    <span>STUDENT PORTAL</span>
+                </div>
+            </div>
+
+            <div class="menu-label">MAIN MENU</div>
+
+            <nav class="navigation">
+                <a href="#" class="nav-link active" data-page="dashboard">
+                    <span>▦</span> Dashboard
+                </a>
+                <a href="#" class="nav-link" data-page="courses">
+                    <span>▤</span> My Courses
+                </a>
+                <a href="#" class="nav-link" data-page="assignments">
+                    <span>▣</span> Assignments
+                </a>
+                <a href="#" class="nav-link" data-page="attendance">
+                    <span>◷</span> Attendance
+                </a>
+                <a href="#" class="nav-link" data-page="cgpa">
+                    <span>◈</span> CGPA Calculator
+                </a>
+                <a href="#" class="nav-link" data-page="analytics">
+                    <span>▥</span> Analytics
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="#" class="nav-link" data-page="profile">
+                    <span>♙</span> My Profile
+                </a>
+                <a href="#" class="nav-link" data-page="settings">
+                    <span>⚙</span> Settings
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button id="menuToggle" class="menu-toggle">☰</button>
+                    <div>
+                        <h3 id="pageTitle">Dashboard</h3>
+                        <p id="currentDate"></p>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="user-info">
+                        <div class="avatar">M</div>
+                        <div>
+                            <strong id="headerName">Mumtaz Ali</strong>
+                            <small>Student</small>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="page-content">
+
+                <!-- Dashboard -->
+                <section class="page active" id="dashboard">
+                    <div class="welcome-section">
+                        <div>
+                            <h1>Welcome back, <span id="welcomeName">Mumtaz Ali</span>!</h1>
+                            <p>Here's your academic overview for today.</p>
+                        </div>
+                        <span class="semester-badge">6th Semester</span>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon blue">▤</div>
+                            <p>Total Courses</p>
+                            <h2 id="totalCourses">0</h2>
+                            <small>Enrolled courses</small>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon purple">▣</div>
+                            <p>Assignments</p>
+                            <h2 id="totalAssignments">0</h2>
+                            <small>Academic tasks</small>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon green">◷</div>
+                            <p>Attendance</p>
+                            <h2 id="attendanceRate">0%</h2>
+                            <small>Overall attendance</small>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon orange">◈</div>
+                            <p>Current CGPA</p>
+                            <h2 id="currentCGPA">0.00</h2>
+                            <small>Academic performance</small>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="panel performance-panel">
+                            <div class="panel-header">
+                                <div>
+                                    <h3>Academic Performance</h3>
+                                    <p>Semester performance overview</p>
+                                </div>
+                            </div>
+                            <canvas id="performanceChart"></canvas>
+                        </div>
+
+                        <div class="panel">
+                            <div class="panel-header">
+                                <div>
+                                    <h3>Assignment Overview</h3>
+                                    <p>Task completion status</p>
+                                </div>
+                            </div>
+                            <div id="assignmentOverview" class="overview-list">
+                                <p>No assignments added yet.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel recent-panel">
+                        <div class="panel-header">
+                            <div>
+                                <h3>Recent Courses</h3>
+                                <p>Your enrolled academic courses</p>
+                            </div>
+                            <button class="text-btn" data-page="courses">View All</button>
+                        </div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Course Name</th>
+                                        <th>Course Code</th>
+                                        <th>Credit Hours</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentCourses">
+                                    <tr>
+                                        <td colspan="4">No courses added yet.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Courses -->
+                <section class="page" id="courses">
+                    <div class="section-heading">
+                        <div>
+                            <h2>My Courses</h2>
+                            <p>Manage your enrolled courses.</p>
+                        </div>
+                        <button class="primary-btn" id="addCourseBtn">+ Add Course</button>
+                    </div>
+                    <div id="courseList" class="cards-grid"></div>
+                </section>
+
+                <!-- Assignments -->
+                <section class="page" id="assignments">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Assignments</h2>
+                            <p>Track and manage your academic tasks.</p>
+                        </div>
+                        <button class="primary-btn" id="addAssignmentBtn">+ Add Assignment</button>
+                    </div>
+                    <div class="panel">
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Assignment</th>
+                                        <th>Course</th>
+                                        <th>Due Date</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="assignmentList"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Attendance -->
+                <section class="page" id="attendance">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Attendance Management</h2>
+                            <p>Monitor your class attendance.</p>
+                        </div>
+                        <button class="primary-btn" id="markAttendanceBtn">+ Mark Attendance</button>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <p>Present Classes</p>
+                            <h2 id="presentCount">0</h2>
+                        </div>
+                        <div class="stat-card">
+                            <p>Absent Classes</p>
+                            <h2 id="absentCount">0</h2>
+                        </div>
+                        <div class="stat-card">
+                            <p>Attendance Rate</p>
+                            <h2 id="attendancePageRate">0%</h2>
+                        </div>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3>Attendance Records</h3>
+                        </div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Course</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="attendanceList"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- CGPA -->
+                <section class="page" id="cgpa">
+                    <div class="section-heading">
+                        <div>
+                            <h2>CGPA Calculator</h2>
+                            <p>Calculate your academic performance.</p>
+                        </div>
+                    </div>
+                    <div class="panel calculator-panel">
+                        <h3>Semester GPA Calculator</h3>
+                        <div class="form-group">
+                            <label>Course Name</label>
+                          <select id="gpaCourse">
+    <option value="">Select a course</option>
+</select>
+                        </div>
+                        <div class="form-group">
+                            <label>Credit Hours</label>
+                            <input type="number" id="gpaCredits" min="1" max="6" placeholder="e.g. 3">
+                        </div>
+                        <div class="form-group">
+                            <label>Grade Points (0–4)</label>
+                            <input type="number" id="gpaPoints" min="0" max="4" step="0.01" placeholder="e.g. 3.5">
+                        </div>
+                        <button class="primary-btn" id="addGpaBtn">Add Course Result</button>
+                        <div id="gpaRecords"></div>
+                        <div class="gpa-result">
+                            <span>Calculated Semester GPA</span>
+                            <h1 id="semesterGPA">0.00</h1>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Analytics -->
+                <section class="page" id="analytics">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Academic Analytics</h2>
+                            <p>Understand your academic progress.</p>
+                        </div>
+                    </div>
+                    <div class="panel">
+                        <h3>Performance Analysis</h3>
+                        <canvas id="analyticsChart"></canvas>
+                    </div>
+                </section>
+
+                <!-- Profile -->
+                <section class="page" id="profile">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Student Profile</h2>
+                            <p>Manage your academic information.</p>
+                        </div>
+                    </div>
+                    <div class="panel form-panel">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input id="profileName" placeholder="Student name">
+                        </div>
+                        <div class="form-group">
+                            <label>Roll Number</label>
+                            <input id="profileRoll" placeholder="Enter roll number">
+                        </div>
+                        <div class="form-group">
+                            <label>Department</label>
+                            <input id="profileDepartment" placeholder="Enter department">
+                        </div>
+                        <div class="form-group">
+                            <label>Semester</label>
+                            <input id="profileSemester" placeholder="e.g. 6th Semester">
+                        </div>
+                        <button class="primary-btn" id="saveProfileBtn">Save Profile</button>
+                    </div>
+                </section>
+
+                <!-- Settings -->
+                <section class="page" id="settings">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Settings</h2>
+                            <p>Manage your application data.</p>
+                        </div>
+                    </div>
+                    <div class="panel">
+                        <h3>Data Management</h3>
+                        <p>Reset your CampusFlow application data.</p>
+                        <button class="danger-btn" id="resetDataBtn">Reset All Data</button>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="appModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal">&times;</button>
+            <h2 id="modalTitle">Add New Record</h2>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/courses.js"></script>
+    <script src="js/assignments.js"></script>
+    <script src="js/attendance.js"></script>
+    <script src="js/cgpa.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
