@@ -971,4 +971,118 @@ tbody tr:last-child td {
         gap: 8px;
     }
 }
+/* Authentication */
+#authContainer {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #f4f7fb;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
 
+.auth-box {
+    width: 100%;
+    max-width: 420px;
+    background: #fff;
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    text-align: center;
+}
+
+.auth-box h1 {
+    color: #2563eb;
+    margin-bottom: 8px;
+}
+
+.auth-box h2 {
+    margin: 25px 0 20px;
+    color: #1e293b;
+}
+
+.auth-box input {
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0;
+    border: 1px solid #dbe2ea;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.auth-box button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.auth-box button:hover {
+    background: #1d4ed8;
+}
+
+.auth-box p {
+    color: #64748b;
+    margin-top: 18px;
+}
+
+.auth-box a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Password Eye Icon */
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+#authContainer .password-wrapper input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 48px 13px 13px;
+}
+
+#authContainer .password-wrapper .password-toggle {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px;
+
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    background: transparent !important;
+    color: #64748b;
+    border: none;
+    border-radius: 6px;
+
+    cursor: pointer;
+    box-shadow: none;
+}
+
+#authContainer .password-wrapper .password-toggle svg {
+    width: 19px;
+    height: 19px;
+}
+
+#authContainer .password-wrapper .password-toggle:hover {
+    color: #2563eb;
+    background: #eff6ff !important;
+}
